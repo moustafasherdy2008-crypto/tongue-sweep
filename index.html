@@ -59,8 +59,14 @@
 
   <div id="home" class="overlay">
     <div class="panel">
-      <h1>تنظيف اللسان</h1>
-      <p class="hint">اسحب الكاشطة لتحت ونضّف اللسان كله</p>
+      <h1 id="homeTitle">تنظيف اللسان</h1>
+      <p class="hint" id="homeDescription">اسحب الكاشطة لتحت ونضّف اللسان كله</p>
+      <div class="modePick" id="modePick" aria-label="اختار المرحلة">
+        <button class="mode-option active" type="button" data-mode="tongue"><b>اللسان</b><small>كاشطة</small></button>
+        <button class="mode-option" type="button" data-mode="brush"><b>الأسنان</b><small>فرشة</small></button>
+        <button class="mode-option" type="button" data-mode="veneers"><b>فينير</b><small>ابتسامة</small></button>
+      </div>
+      <p class="modeHint" id="modeHint">نضّف اللسان بالكاشطة في ٣ مستويات</p>
       <div class="levels" id="levelPick">
         <button class="lv" data-lv="0"><b>1</b><span>سهل</span></button>
         <button class="lv" data-lv="1"><b>2</b><span>متوسط</span></button>
@@ -80,15 +86,39 @@
       <h2 id="resTitle">نضيف تماماً!</h2>
       <div class="stats">
         <div><span>الوقت</span><b id="resTime">0ث</b></div>
-        <div><span>مرات الجاج</span><b id="resGag">0</b></div>
+        <div><span id="resActionLabel">مرات الجاج</span><b id="resGag">0</b></div>
         <div><span>النسبة</span><b id="resPct">100%</b></div>
       </div>
       <button id="nextBtn" class="big">المستوى اللي بعده</button>
       <button id="againBtn" class="small">إعادة المستوى</button>
+      <button id="addonHomeBtn" class="small">قائمة المراحل</button>
+      <div class="credit foot">created by mostafa sherdy</div>
+    </div>
+  </div>
+
+  <canvas id="addonCanvas" aria-label="لعبة تنظيف الأسنان وتركيب الفينير"></canvas>
+  <div id="addonHud" class="addon-hud">
+    <div class="addon-progress"><div class="progbar"><i id="addonFill"></i></div><span id="addonPct">0%</span></div>
+    <div id="addonPrompt" class="addon-prompt">اختار مرحلة</div>
+    <button id="addonAction" class="addon-action">اشطف دلوقتي</button>
+    <div class="addon-credit">created by mostafa sherdy</div>
+  </div>
+  <div id="addonResult" class="overlay addon-result">
+    <div class="panel">
+      <div class="smile-reveal" id="addonSmileReveal" aria-label="الابتسامة بعد تركيب الفينير"></div>
+      <div class="stars" id="addonStars"></div>
+      <h2 id="addonResultTitle">ابتسامة كاملة!</h2>
+      <div class="stats">
+        <div><span>الوقت</span><b id="addonTime">0ث</b></div>
+        <div><span>الإنجاز</span><b id="addonResultProgress">100%</b></div>
+      </div>
+      <button id="addonAgainBtn" class="big">العب تاني</button>
+      <button id="addonMenuBtn" class="small">قائمة المراحل</button>
       <div class="credit foot">created by mostafa sherdy</div>
     </div>
   </div>
 </div>
-<script src="game.js?v=5"></script>
+<script src="game.js?v=6"></script>
+<script src="addon.js?v=1"></script>
 </body>
 </html>
