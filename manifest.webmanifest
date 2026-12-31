@@ -1,0 +1,18 @@
+{
+  "name": "تنظيف اللسان — Tongue Sweep",
+  "short_name": "تنظيف اللسان",
+  "description": "لعبة تنظيف اللسان بالكاشطة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#0d060a",
+  "theme_color": "#150b12",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ]
+}
