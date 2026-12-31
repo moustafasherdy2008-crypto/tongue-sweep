@@ -110,8 +110,8 @@
   /* ============================= geometry ============================= */
   function buildGeom() {
     var W = G.W, H = G.H;
-    var top = H * 0.105, bottom = H * 0.965;
-    var w = Math.min(W * 0.86, H * 0.60);
+    var top = H * 0.105, bottom = H * 0.935;
+    var w = Math.min(W * 0.80, H * 0.56);
     var cx = W / 2;
     var h = bottom - top;
     var hw = w / 2;
@@ -127,7 +127,7 @@
     G.geom = {
       cx: cx, top: top, bottom: bottom, w: w, h: h, path: p,
       gagY: top + h * 0.10,
-      cyc: top + h * 0.52, csx: 0.90, csy: 0.94
+      cyc: top + h * 0.52, csx: 0.85, csy: 0.91
     };
     G.brushR = Math.max(24, Math.min(40, w * 0.13));
   }
@@ -169,6 +169,15 @@
     b.beginPath();
     b.ellipse(W / 2, g.top - H * 0.012, g.w * 0.70, H * 0.115, 0, 0, Math.PI * 2);
     b.fill();
+    /* the dark throat opening */
+    var hole = b.createRadialGradient(W / 2, g.top - H * 0.045, H * 0.002, W / 2, g.top - H * 0.040, H * 0.052);
+    hole.addColorStop(0, 'rgba(6,0,2,1)');
+    hole.addColorStop(0.6, 'rgba(30,4,10,.95)');
+    hole.addColorStop(1, 'rgba(60,10,20,0)');
+    b.fillStyle = hole;
+    b.beginPath();
+    b.ellipse(W / 2, g.top - H * 0.040, H * 0.040, H * 0.030, 0, 0, Math.PI * 2);
+    b.fill();
     /* uvula */
     b.save();
     b.translate(W / 2, g.top - H * 0.032);
@@ -190,7 +199,7 @@
     b.fillStyle = cg; b.fillRect(0, 0, W, H);
     /* gums + teeth */
     var rnd = seedRand(7);
-    var tw = W / 7.4, ty = H * 0.958;
+    var tw = W / 6.2, ty = H * 0.945;
     b.fillStyle = '#6f1f30';
     b.fillRect(0, ty - H * 0.014, W, H * 0.05);
     for (var i = -1; i < 10; i++) {
@@ -215,11 +224,11 @@
     t.save();
     t.clip(g.path);
     var b2 = t.createRadialGradient(g.cx - g.w * 0.12, g.top + g.h * 0.30, g.w * 0.03, g.cx, g.top + g.h * 0.55, g.w * 0.90);
-    b2.addColorStop(0, '#f6a3b2');
-    b2.addColorStop(0.26, '#e77187');
-    b2.addColorStop(0.58, '#c8405e');
-    b2.addColorStop(0.82, '#a52a48');
-    b2.addColorStop(1, '#7d1b36');
+    b2.addColorStop(0, '#ffb3c1');
+    b2.addColorStop(0.26, '#f27f95');
+    b2.addColorStop(0.58, '#d64b69');
+    b2.addColorStop(0.82, '#b13050');
+    b2.addColorStop(1, '#8a203c');
     t.fillStyle = b2; t.fillRect(0, 0, W, H);
     /* papillae */
     var r2 = seedRand(21);
@@ -340,10 +349,10 @@
     c.clip(g.path);
     /* base */
     var bg = c.createLinearGradient(0, g.top, 0, g.bottom);
-    bg.addColorStop(0, '#d9c68f');
-    bg.addColorStop(0.28, '#d8c88f');
-    bg.addColorStop(0.66, '#cdb87c');
-    bg.addColorStop(1, '#c0a967');
+    bg.addColorStop(0, '#efe1b2');
+    bg.addColorStop(0.28, '#e9d8a4');
+    bg.addColorStop(0.66, '#ddc78d');
+    bg.addColorStop(1, '#cfb87c');
     c.fillStyle = bg;
     c.fillRect(0, 0, W, H);
     /* broad patches */
@@ -353,7 +362,7 @@
       var r = g.w * (0.05 + rnd() * 0.20);
       var rg = c.createRadialGradient(x, y, 0, x, y, r);
       var light = rnd() > 0.5;
-      rg.addColorStop(0, light ? 'rgba(248,239,205,.50)' : 'rgba(150,126,68,.40)');
+      rg.addColorStop(0, light ? 'rgba(255,248,220,.55)' : 'rgba(168,142,80,.32)');
       rg.addColorStop(1, 'rgba(0,0,0,0)');
       c.fillStyle = rg;
       c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill();
@@ -376,20 +385,20 @@
       }
     }
     /* fine grain */
-    for (var k = 0; k < 11000; k++) {
+    for (var k = 0; k < 7000; k++) {
       var gx = g.cx + (rnd() - 0.5) * g.w * 1.10;
       var gy = g.top + rnd() * g.h * 1.05;
       c.beginPath();
-      c.fillStyle = rnd() > 0.44 ? 'rgba(104,84,40,.34)' : 'rgba(255,252,230,.36)';
+      c.fillStyle = rnd() > 0.44 ? 'rgba(120,98,48,.26)' : 'rgba(255,253,236,.42)';
       c.arc(gx, gy, 0.5 + rnd() * 1.5, 0, Math.PI * 2);
       c.fill();
     }
     /* lighting */
     var sg = c.createLinearGradient(0, g.top, 0, g.bottom);
-    sg.addColorStop(0, 'rgba(255,255,255,.20)');
-    sg.addColorStop(0.20, 'rgba(255,255,255,.05)');
-    sg.addColorStop(0.62, 'rgba(0,0,0,.05)');
-    sg.addColorStop(1, 'rgba(0,0,0,.22)');
+    sg.addColorStop(0, 'rgba(255,255,255,.26)');
+    sg.addColorStop(0.20, 'rgba(255,255,255,.10)');
+    sg.addColorStop(0.62, 'rgba(0,0,0,.02)');
+    sg.addColorStop(1, 'rgba(0,0,0,.14)');
     c.fillStyle = sg; c.fillRect(0, 0, W, H);
     var lr = c.createLinearGradient(g.cx - g.w / 2, 0, g.cx + g.w / 2, 0);
     lr.addColorStop(0, 'rgba(255,255,255,.16)');
@@ -397,8 +406,8 @@
     lr.addColorStop(1, 'rgba(0,0,0,.16)');
     c.fillStyle = lr; c.fillRect(0, 0, W, H);
     /* inner shadow at the coating edge so it reads as raised */
-    c.strokeStyle = 'rgba(70,50,20,.30)';
-    c.lineWidth = 10;
+    c.strokeStyle = 'rgba(120,92,40,.22)';
+    c.lineWidth = 6;
     c.stroke(g.path);
     c.restore();
     /* ragged clean edge at the back */
