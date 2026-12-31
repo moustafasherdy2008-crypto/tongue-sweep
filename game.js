@@ -90,7 +90,7 @@
     geom: null,
     bgCv: null, tngCv: null,
     coating: null, cctx: null,
-    cell: 7, gw: 0, gh: 0, mask: null, hp: null, hitAt: null, totalCells: 0, cleanCells: 0,
+    cell: 4, gw: 0, gh: 0, mask: null, hp: null, hitAt: null, totalCells: 0, cleanCells: 0,
     progress: 0,
     brushR: 30, eraseAlpha: 1, maxHp: 1,
     scr: { x: 0, y: 0, px: 0, py: 0, down: false, load: 0, full: false, angle: 0, vx: 0, vy: 0, movedAt: 0, strokeStartY: 0 },
@@ -492,7 +492,7 @@
     }
     c.restore();
 
-    var cell = G.cell, t = now(), hits = 0;
+    var cell = G.cell, t = now(), hits = 0, completed = [];
     var x0 = Math.floor((x - rx) / cell), x1 = Math.floor((x + rx) / cell);
     var y0 = Math.floor((y - ry) / cell), y1 = Math.floor((y + ry) / cell);
     for (var yy = y0; yy <= y1; yy++) {
@@ -507,8 +507,17 @@
         G.hitAt[i] = t;
         G.hp[i]--;
         hits++;
-        if (G.hp[i] === 0) { G.cleanCells++; }
+        if (G.hp[i] === 0) { G.cleanCells++; completed.push(i); }
       }
+    }
+    if (completed.length) {
+      /* A completed grid cell is visually cleared too, including soft-stamp edge pixels. */
+      c.save(); c.globalCompositeOperation = 'destination-out'; c.fillStyle = '#000';
+      for (var ci = 0; ci < completed.length; ci++) {
+        var cellIndex = completed[ci], cellX = cellIndex % G.gw, cellY = Math.floor(cellIndex / G.gw);
+        c.fillRect(cellX * cell, cellY * cell, cell, cell);
+      }
+      c.restore();
     }
     if (hits > 0) {
       G.scr.load += hits / Math.max(40, G.totalCells * 0.135);
@@ -551,7 +560,7 @@
     G.shake = 1;
     Snd.gag();
     vibrate([40, 60, 90]);
-    regrow(G.scr.x, G.scr.y + 30, G.brushR * 2.2);
+    regrow(G.scr.x, G.scr.y - HEAD_OFF + 30, G.brushR * 2.2);
     G.scr.load = 0; G.scr.full = false;
     G.scr.down = false;
   }
@@ -796,8 +805,7 @@
     if (G.screen === 'play' && !G.finished) {
       G.elapsed = (t - G.t0) / 1000;
       G.progress = G.totalCells ? G.cleanCells / G.totalCells : 0;
-      if (G.progress >= 0.985) G.progress = 1;
-      /* everything cleaned and stones gone -> finish */
+      /* show 100 only when every playable grid cell is actually clean */
       var stonesLeft = G.stones.filter(function (x) { return !x.gone; }).length;
       if (G.progress >= 1 && stonesLeft === 0) finish();
       updateHud(false);
@@ -806,7 +814,7 @@
 
   var hudAcc = 0;
   function updateHud(force) {
-    var pct = Math.round(G.progress * 100);
+    var pct = G.progress >= 1 ? 100 : Math.min(99, Math.floor(G.progress * 100));
     el('progFill').style.width = pct + '%';
     el('progPct').textContent = pct + '%';
     if (G.screen === 'play' && !G.finished) setPrompt(promptFor());
@@ -942,7 +950,7 @@
         var steps = Math.max(1, Math.ceil(dist / (G.brushR * 0.34)));
         var before = G.cleanCells;
         for (var s = 1; s <= steps; s++) {
-          stamp(G.scr.px + dx * (s / steps), G.scr.py + dy * (s / steps));
+          stamp(G.scr.px + dx * (s / steps), G.scr.py + dy * (s / steps) - HEAD_OFF);
         }
         var cleaned = G.cleanCells - before;
         var speed = Math.hypot(G.scr.vx, G.scr.vy) / 30;
@@ -1085,7 +1093,7 @@
       var dx = p.x - G.scr.x, dy = p.y - G.scr.y;
       G.scr.x = p.x; G.scr.y = p.y;
       var steps = Math.max(1, Math.ceil(Math.hypot(dx, dy) / (G.brushR * 0.34)));
-      for (var s = 1; s <= steps; s++) stamp(G.scr.px + dx * (s / steps), G.scr.py + dy * (s / steps));
+      for (var s = 1; s <= steps; s++) stamp(G.scr.px + dx * (s / steps), G.scr.py + dy * (s / steps) - HEAD_OFF);
       G.scr.px = G.scr.x; G.scr.py = G.scr.y;
     },
     sweepAll: function (gap) {
