@@ -469,7 +469,8 @@
 
   function stamp(x, y) {
     var g = G.geom, c = G.cctx, R = G.brushR;
-    var rx = R * 1.02, ry = R * 0.62;
+    var wobble = 1 + 0.14 * Math.sin(y * 0.045 + x * 0.02);
+    var rx = R * 1.02 * wobble, ry = R * 0.62;
     c.save();
     c.globalCompositeOperation = 'destination-out';
     var grd = c.createRadialGradient(x, y, R * 0.10, x, y, rx);
