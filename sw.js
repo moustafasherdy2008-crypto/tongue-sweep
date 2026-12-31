@@ -1,5 +1,5 @@
-const CACHE = 'tongue-sweep-v2';
-const ASSETS = ['./','./index.html','./style.css','./game.js','./manifest.webmanifest',
+const CACHE = 'tongue-sweep-v3';
+const ASSETS = ['./','./index.html','./style.css','./game.js','./addon.js','./manifest.webmanifest',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
