@@ -472,12 +472,23 @@
     var rx = R * 1.02, ry = R * 0.62;
     c.save();
     c.globalCompositeOperation = 'destination-out';
-    var grd = c.createRadialGradient(x, y, R * 0.15, x, y, rx);
+    var grd = c.createRadialGradient(x, y, R * 0.10, x, y, rx);
     grd.addColorStop(0, 'rgba(0,0,0,' + G.eraseAlpha + ')');
-    grd.addColorStop(0.7, 'rgba(0,0,0,' + (G.eraseAlpha * 0.92) + ')');
+    grd.addColorStop(0.55, 'rgba(0,0,0,' + (G.eraseAlpha * 0.96) + ')');
+    grd.addColorStop(0.85, 'rgba(0,0,0,' + (G.eraseAlpha * 0.55) + ')');
     grd.addColorStop(1, 'rgba(0,0,0,0)');
     c.fillStyle = grd;
     c.beginPath(); c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); c.fill();
+    /* ragged chips along the edge so strips do not look machine-cut */
+    for (var q = 0; q < 3; q++) {
+      var ang = Math.random() * Math.PI * 2;
+      var rr = R * (0.55 + Math.random() * 0.55);
+      var chipR = 2 + Math.random() * (R * 0.30);
+      c.fillStyle = 'rgba(0,0,0,' + (G.eraseAlpha * (0.35 + Math.random() * 0.5)) + ')';
+      c.beginPath();
+      c.arc(x + Math.cos(ang) * rx * rr / R * 0.9, y + Math.sin(ang) * ry * rr / R * 0.9, chipR, 0, Math.PI * 2);
+      c.fill();
+    }
     c.restore();
 
     var cell = G.cell, t = now(), hits = 0;
@@ -619,14 +630,25 @@
     ctx2.save();
     ctx2.translate(st.x, st.y);
     ctx2.rotate(st.rot);
-    var gd = ctx2.createRadialGradient(-st.r * 0.3, -st.r * 0.35, st.r * 0.15, 0, 0, st.r);
-    gd.addColorStop(0, '#f0e3b4');
-    gd.addColorStop(0.6, '#d6c084');
-    gd.addColorStop(1, '#a98d50');
+    var gd = ctx2.createRadialGradient(-st.r * 0.3, -st.r * 0.35, st.r * 0.12, 0, 0, st.r * 1.1);
+    gd.addColorStop(0, '#fbf2cd');
+    gd.addColorStop(0.55, '#dcc68b');
+    gd.addColorStop(1, '#9d8348');
     ctx2.fillStyle = gd;
     ctx2.beginPath();
-    ctx2.ellipse(0, 0, st.r, st.r * 0.86, 0, 0, Math.PI * 2);
+    var pts = 11;
+    for (var pi = 0; pi < pts; pi++) {
+      var a2 = (pi / pts) * Math.PI * 2;
+      var rad = st.r * (0.78 + 0.30 * Math.abs(Math.sin(pi * 1.7 + st.rot)));
+      var vx = Math.cos(a2) * rad, vy = Math.sin(a2) * rad * 0.88;
+      if (pi === 0) ctx2.moveTo(vx, vy);
+      else ctx2.quadraticCurveTo(Math.cos(a2 - 0.28) * rad * 1.05, Math.sin(a2 - 0.28) * rad * 0.92, vx, vy);
+    }
+    ctx2.closePath();
     ctx2.fill();
+    ctx2.strokeStyle = 'rgba(120,96,48,.35)';
+    ctx2.lineWidth = 1.5;
+    ctx2.stroke();
     ctx2.fillStyle = 'rgba(120,96,48,.45)';
     for (var i = 0; i < 7; i++) {
       var a = i * 2.1;
