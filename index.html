@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#150b12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="تنظيف اللسان">
+<meta name="description" content="لعبة تنظيف اللسان — اسحب الكاشطة ونضّف اللسان">
+<title>تنظيف اللسان — Tongue Sweep</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game"></canvas>
+
+  <div id="hud">
+    <div class="topbar">
+      <div class="progwrap">
+        <div class="progbar"><i id="progFill"></i></div>
+        <span id="progPct">0%</span>
+      </div>
+    </div>
+    <div id="prompt" class="prompt"><span class="ico" id="promptIco">&#8595;</span><span id="promptTxt">اسحب لتحت</span></div>
+  </div>
+
+  <div id="splash" class="overlay show">
+    <div class="splashInner">
+      <div class="logoWrap">
+        <svg class="logo" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f0758a"/><stop offset="1" stop-color="#c22f4d"/>
+            </linearGradient>
+            <linearGradient id="mt" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#eaf7fb"/><stop offset=".5" stop-color="#9fc6d4"/><stop offset="1" stop-color="#6f97a6"/>
+            </linearGradient>
+          </defs>
+          <path d="M60 12c17 0 26 9 26 24 0 17-4 26-4 40 0 12-9 20-22 20s-22-8-22-20c0-14-4-23-4-40 0-15 9-24 26-24z" fill="url(#tg)"/>
+          <path d="M60 18c-9 0-15 5-17 13 5-3 11-4 17-4s12 1 17 4c-2-8-8-13-17-13z" fill="#e9c98f"/>
+          <path d="M60 26v64" stroke="#8d1c31" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <g stroke="url(#mt)" stroke-width="5" fill="none" stroke-linecap="round">
+            <path d="M38 96c0 8 9 12 22 12s22-4 22-12"/>
+          </g>
+          <path d="M60 100l0 0" />
+          <rect x="57" y="100" width="6" height="16" rx="3" fill="url(#mt)"/>
+        </svg>
+      </div>
+      <div class="apptitle">تنظيف اللسان</div>
+      <div class="subtitle">Tongue Sweep</div>
+      <div class="credit">created by mostafa sherdy</div>
+    </div>
+  </div>
+
+  <div id="home" class="overlay">
+    <div class="panel">
+      <h1>تنظيف اللسان</h1>
+      <p class="hint">اسحب الكاشطة لتحت ونضّف اللسان كله</p>
+      <div class="levels" id="levelPick">
+        <button class="lv" data-lv="0"><b>1</b><span>سهل</span></button>
+        <button class="lv" data-lv="1"><b>2</b><span>متوسط</span></button>
+        <button class="lv" data-lv="2"><b>3</b><span>صعب</span></button>
+      </div>
+      <button id="startBtn" class="big">ابدأ</button>
+      <div class="row">
+        <button id="soundBtn" class="small">الصوت: شغال</button>
+      </div>
+      <div class="credit foot">created by mostafa sherdy</div>
+    </div>
+  </div>
+
+  <div id="result" class="overlay">
+    <div class="panel">
+      <div class="stars" id="stars"></div>
+      <h2 id="resTitle">نضيف تماماً!</h2>
+      <div class="stats">
+        <div><span>الوقت</span><b id="resTime">0ث</b></div>
+        <div><span>مرات الجاج</span><b id="resGag">0</b></div>
+        <div><span>النسبة</span><b id="resPct">100%</b></div>
+      </div>
+      <button id="nextBtn" class="big">المستوى اللي بعده</button>
+      <button id="againBtn" class="small">إعادة المستوى</button>
+      <div class="credit foot">created by mostafa sherdy</div>
+    </div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
